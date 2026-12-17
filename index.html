@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wordometer · Hot or cold?</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 34 36" width="32" aria-hidden="true">
+            <g transform="rotate(25 17 18)" stroke="#192740" stroke-width="2.6">
+              <path d="M12 20V8a5 5 0 0 1 10 0v12a8 8 0 1 1-10 0" fill="#fff" />
+              <path
+                d="M17 25V10"
+                stroke="#ff6339"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <circle cx="17" cy="26" r="4.7" fill="#ff6339" stroke="none" />
+            </g></svg
+          >Wordometer
+        </div>
+        <button id="help">How to play <span>?</span></button>
+      </header>
+      <section class="game">
+        <div class="modes" aria-label="Word category">
+          <button id="Random" aria-pressed="true">Random</button
+          ><button id="Developer" aria-pressed="false">
+            &lt;/&gt; Developer
+          </button>
+        </div>
+        <div class="scene">
+          <svg
+            viewBox="0 0 720 148"
+            role="img"
+            aria-label="A snowy mountain and an erupting volcano"
+            preserveAspectRatio="xMidYMax meet"
+          >
+            <g
+              stroke="#192740"
+              stroke-width="3"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path fill="#c6edff" d="M9 125 55 60Q60 54 65 60L113 125Z" />
+              <path fill="#62b8fe" d="M51 125 118 26Q124 17 130 26L200 125Z" />
+              <path fill="#317adc" stroke="none" d="M125 29 128 122 195 123Z" />
+              <path
+                fill="white"
+                d="M86 74 118 26Q124 17 130 26L164 74 138 61 125 78 110 62Z"
+              />
+              <path
+                fill="#fff"
+                d="M31 125Q26 111 42 110Q50 93 66 105Q79 101 85 115Q100 110 108 125Z"
+              />
+              <path d="M8 125H221M27 137H84M176 136H193" fill="none" />
+              <g stroke="#3586ca">
+                <path
+                  d="M35 29v23M25 35l20 11M25 46l20-11M178 37v20M170 42l16 10M170 52l16-10"
+                />
+              </g>
+              <circle cx="653" cy="67" r="37" fill="#ffd34c" />
+              <path
+                d="M653 15v-7M686 31l6-6M700 62h10M682 105l7 6"
+                fill="none"
+              />
+              <path d="M505 125q45-25 65-70h48q22 50 68 70Z" fill="#e58a68" />
+              <path
+                d="M597 63 586 122H676Q644 102 616 59"
+                stroke="none"
+                fill="#b65a4a"
+              />
+              <path
+                fill="#ff613b"
+                d="M546 93Q562 73 570 55Q595 46 618 55L641 94Q632 102 624 88L616 75 611 85Q605 92 599 82L593 72 583 100Q574 110 571 99L572 78 557 96Q548 102 546 93Z"
+              />
+              <path
+                d="M579 44Q557 40 565 25Q574 14 586 24Q595 2 611 14Q621 24 609 30Q615 43 601 44"
+                fill="#ffe4c5"
+              />
+              <path
+                d="M550 48l-9-7M631 40l6-9M495 125h218M525 137h37M636 137h51"
+                fill="none"
+              />
+            </g>
+          </svg>
+          <div class="tiles" aria-hidden="true"><i>?</i><i>?</i><i>?</i></div>
+        </div>
+        <h1 id="headline">Guess the secret word</h1>
+        <p id="message" aria-live="polite">
+          Start with any word. Follow the temperature.
+        </p>
+        <div class="meter"><div id="pointer" hidden></div></div>
+        <div class="scale">
+          <span>Cold</span><strong id="score">Latest guess</strong
+          ><span>Hot</span>
+        </div>
+        <form id="play">
+          <input
+            id="word"
+            maxlength="40"
+            autocapitalize="off"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Your guess"
+            placeholder="Type a word…"
+            required
+          /><button class="primary" id="submit">Guess →</button>
+        </form>
+        <p id="error" role="alert"></p>
+        <div class="bar">
+          <span id="engine">Checking Chrome…</span
+          ><button id="action">Give up</button>
+        </div>
+        <button id="activate" hidden>Play with Chrome AI</button>
+        <div id="choices" aria-label="Practice words"></div>
+        <div class="bar history">
+          <h2>Guesses <b id="count">0</b></h2>
+          <span id="best">Closest first</span>
+        </div>
+        <ol id="list"></ol>
+      </section>
+      <details id="inspector">
+        <summary>Under the hood</summary>
+        <p id="info"></p>
+        <button id="switch"></button>
+        <dl id="facts"></dl>
+        <div id="maps" hidden>
+          <div>Secret word</div>
+          <canvas id="secret" aria-label="Secret word vector"></canvas>
+          <div>Latest guess</div>
+          <canvas id="latest" aria-label="Latest guess vector"></canvas>
+          <p>
+            Blue shows negative values. Orange shows positive values. Both
+            strips use the same scale.
+          </p>
+        </div>
+        <div id="lab" hidden>
+          <h3>Compare two words</h3>
+          <form id="pair">
+            <input
+              id="left"
+              value="hot"
+              maxlength="40"
+              required
+              aria-label="First word"
+            /><input
+              id="right"
+              value="cold"
+              maxlength="40"
+              required
+              aria-label="Second word"
+            /><button>Compare</button>
+          </form>
+          <p id="result" aria-live="polite"></p>
+        </div>
+      </details>
+      <footer id="stats"></footer>
+    </main>
+    <dialog id="rules">
+      <h2>How to play</h2>
+      <p>
+        Find an English word in as few guesses as you can. Developer mode uses
+        programming terms. Changing category starts a fresh round.
+      </p>
+      <p>
+        Higher cosine scores mean closer vectors. Compare your last two guesses
+        to see if you’re getting warmer. Only the exact word wins.
+      </p>
+      <p>
+        In practice, choose from the word bank. The score comes from shared
+        tags. In Chrome AI mode you can type any word.
+      </p>
+      <form method="dialog"><button class="primary">Got it</button></form>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
