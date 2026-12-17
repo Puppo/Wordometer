@@ -34,8 +34,17 @@ Serve `dist/` on localhost or HTTPS for the Chrome experiment. You can also open
 
 The Node tests cover the game and a simulated browser contract. For a live check, confirm **Chrome AI · on device**, enter a word, and check the reported dimensions and embedding space. Compare two words in the inspector and verify that the attempt count stays unchanged. Record the browser build and results before drawing conclusions about the model.
 
-## Source
+## Reading the code
 
-- `src/game.ts` owns the word banks, practice vectors, cosine and round rules.
-- `src/chrome.ts` isolates the experimental browser contract.
-- `src/main.ts` connects the game to the UI. A future WebMCP adapter should expose only the public round state and guesses. Keep the inspector and reveal action out of the tool surface.
+Start with [App.tsx](src/App.tsx). It puts the board and inspector together. Choosing another category or embedding space resets the board. The Chrome session stays open across rounds until you switch back to practice or unmount the app.
+
+To follow a guess from the keyboard to the thermometer, read these files in order.
+
+1. [GuessControls](src/components/GuessControls.tsx) submits a typed word or a practice choice.
+2. [useRound](src/hooks/useRound.ts) sends it to the round, updates the snapshot and records a win when appropriate.
+3. [game.ts](src/game.ts) checks the guess, reuses the secret vector and calls [cosine](src/embeddings.ts). These modules have no React or DOM dependencies.
+4. [Temperature](src/components/Temperature.tsx) compares the last two guesses. [GuessHistory](src/components/GuessHistory.tsx) sorts a copy, so the original order stays intact.
+
+[useChrome](src/hooks/useChrome.ts) handles availability and session lifetime. The native [Chrome adapter](src/chrome.ts) and the [practice vocabulary](src/practice.ts) implement the same engine interface. [WordComparison](src/components/WordComparison.tsx) uses that engine directly, so an experiment never counts as a guess.
+
+A future WebMCP adapter should expose only the public round state and guesses. Keep the inspector and reveal action out of the tool surface.

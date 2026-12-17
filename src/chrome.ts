@@ -1,4 +1,4 @@
-import type { Engine, Vector } from './game.ts';
+import type { Engine, Vector } from './embeddings.ts';
 
 export interface EmbedderAPI {
   availability(config: typeof options): Promise<string>;

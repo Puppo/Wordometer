@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bank, practiceEngine, makeRound, cosine } from '../src/game.ts';
+import { bank, practiceEngine } from '../src/practice.ts';
+import { makeRound } from '../src/game.ts';
+import { cosine } from '../src/embeddings.ts';
 import { chromeEngine, probe, options } from '../src/chrome.ts';
 
 const v = (...x) => ({
@@ -124,4 +126,24 @@ test('missing API, missing params and null shutdown date', async () => {
     supportedSpaces: [{ ...options, shutdownDate: null }],
   });
   assert.equal((await probe(api)).retirement, 'None scheduled');
+});
+
+test('inspection exposes the latest successful vector without changing the public history', async () => {
+  const engine = practiceEngine('Random');
+  const round = makeRound('volcano', engine);
+  assert.deepEqual(round.inspect(), { target: undefined, latest: undefined });
+  await round.guess('coffee');
+  const first = round.inspect();
+  const result = await round.guess('lava');
+  const { target, latest } = round.inspect();
+  assert.equal(target, first.target);
+  assert.deepEqual(latest, await engine.vector('lava'));
+  assert.deepEqual(
+    result.guesses.map((g) => g.score),
+    [0.2, 0.8],
+  );
+  assert.deepEqual(Object.keys(result).sort(), ['guesses', 'outcome']);
+  await assert.rejects(round.guess('notinthebank'));
+  assert.equal(round.inspect().latest, latest);
+  assert.deepEqual(round.state(), result);
 });
