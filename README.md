@@ -1,6 +1,18 @@
 # Wordometer
 
-Guess a secret English word. Try **Random** for everyday words or **Developer** for programming terms. The thermometer follows your latest guess, while the history keeps your best guess at the top.
+🎮 **[Play Wordometer in your browser](https://puppo.github.io/Wordometer/)**
+
+Can you guess the secret English word? **Practice** starts as soon as you open the link. You can play without an account, an installation or an API key.
+
+1. Choose **Random** for everyday words or **Developer** for programming terms.
+2. Pick a word from the list, then try another. The thermometer shows whether your latest guess is warmer 🔥 or colder 🧊 than the previous one.
+3. Use your best guess at the top of the history to choose your next word. Guess the exact word to win.
+
+## Try Chrome AI
+
+If you see **Play with Chrome AI**, select it to start a new round with free-text guesses. Chrome may need to download the model first. Once you see **Chrome AI · on device**, open **Under the hood** → **Compare two words**. Try *hot / cold* and *hot / warm*. Which pair scores higher?
+
+If the button is missing, you can keep playing in **Practice**. Open **Under the hood** to check availability.
 
 ## Run locally
 
@@ -11,14 +23,16 @@ npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Vite. Choose **Play with Chrome AI** if it appears. Chrome may need to download the model. Open **Under the hood** to inspect availability, the active space, the scheduled shutdown date if reported, timings and both vectors.
+Open the localhost URL printed by Vite. The same game modes and browser requirements apply locally.
+
+## How it works
 
 The Semantic Embedder API is experimental. Use a compatible Chrome build with the feature enabled, in a secure context. A build number alone does not guarantee access. The [Chromium interface](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/modules/ai/semantic_embedder.idl) defines the shapes used in this demo.
 
-- **Chrome AI** accepts free guesses and uses `embeddinggemma-300m` with `semantic-similarity`. Compare two extra words in the inspector without changing your score. Try *hot / cold*, *hot / warm* and *hot / keyboard*.
+- **Chrome AI** accepts free guesses and uses `embeddinggemma-300m` with `semantic-similarity`. The inspector shows the active space, the scheduled shutdown date if reported, timings and both vectors. Comparing two words there leaves your score unchanged.
 - **Practice** starts immediately with 24 choices per category. Each word has five manually assigned tags. Cosine similarity measures their overlap. Practice scores are independent of Chrome. The word bank appears only in practice.
 
-A higher score means a closer vector. Negative values display at the cold end of the meter. The numeric value retains the sign. Only the exact word after case and whitespace normalization wins. Ties are possible. Changing category or engine starts another round.
+A higher score means a closer vector. Negative values display at the cold end of the meter. The numeric value retains the sign. Guesses ignore case and surrounding whitespace. Ties are possible. Changing category or engine starts another round.
 
 The app keeps vectors in memory for the round and saves only win counts per category and engine in local storage. No backend or API key is required. The answer is local, so this is a casual game with no anti-cheat guarantees.
 
