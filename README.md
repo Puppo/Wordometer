@@ -13,7 +13,7 @@ npm run dev
 
 Open the localhost URL printed by Vite. Choose **Play with Chrome AI** if it appears. Chrome may need to download the model. Open **Under the hood** to inspect availability, the active space, the scheduled shutdown date if reported, timings and both vectors.
 
-The Semantic Embedder API is experimental. Use a compatible Chrome build with the feature enabled, in a secure context. A build number alone does not guarantee access. Check the [Chrome early preview guide](https://docs.google.com/document/d/1ZB6MW8UDczm4V6ej5MorZWqFCYWwLhUs5HKxEdjP35c/edit?tab=t.0) if you have access. The [Chromium interface](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/modules/ai/semantic_embedder.idl) defines the shapes used in this demo.
+The Semantic Embedder API is experimental. Use a compatible Chrome build with the feature enabled, in a secure context. A build number alone does not guarantee access. The [Chromium interface](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/modules/ai/semantic_embedder.idl) defines the shapes used in this demo.
 
 - **Chrome AI** accepts free guesses and uses `embeddinggemma-300m` with `semantic-similarity`. Compare two extra words in the inspector without changing your score. Try *hot / cold*, *hot / warm* and *hot / keyboard*.
 - **Practice** starts immediately with 24 choices per category. Each word has five manually assigned tags. Cosine similarity measures their overlap. Practice scores are independent of Chrome. The word bank appears only in practice.
@@ -33,6 +33,12 @@ npm run preview
 Serve `dist/` on localhost or HTTPS for the Chrome experiment. You can also open `dist/wordometer.html` directly for a quick practice round. The build uses relative asset URLs so it can run under a GitHub Pages project path.
 
 The Node tests cover the game and a simulated browser contract. For a live check, confirm **Chrome AI · on device**, enter a word, and check the reported dimensions and embedding space. Compare two words in the inspector and verify that the attempt count stays unchanged. Record the browser build and results before drawing conclusions about the model.
+
+## Deployment and updates
+
+Pull requests targeting `main` run a clean install, the tests and the production build. A successful push to `main` publishes only `dist/` to [GitHub Pages](https://puppo.github.io/Wordometer/). To redeploy, run the Pages workflow manually from `main`.
+
+Dependabot checks npm and GitHub Actions every Monday at 09:00 Europe/Rome. React, React DOM and their type packages share one update PR.
 
 ## Reading the code
 
